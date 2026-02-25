@@ -1,0 +1,127 @@
+html { 
+  box-sizing: border-box; 
+}
+
+body { 
+  margin: 0; 
+  font-family: "Work Sans", sans-serif; 
+  background: linear-gradient(135deg, #fff5f9, #fdeff6, #fce4ec);
+  background-attachment: fixed;
+}
+
+/* Soft overlay glow */
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255, 182, 193, 0.2), transparent 60%);
+  animation: slowGlow 8s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+@keyframes slowGlow {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.container { 
+  height: 100vh; 
+  width: 100vw; 
+  max-width: 100%;
+  margin: 0 auto; 
+  text-align: center; 
+  visibility: hidden; 
+  position: relative; 
+  overflow: hidden; 
+}
+
+.container div.six { 
+  top: 10vh; 
+  z-index: 1; 
+}
+
+.container div.seven, 
+.container div.eight { 
+  width: 100vw; 
+  height: 100vh; 
+  position: fixed; 
+  top: 0; 
+}
+
+.container > div { 
+  position: absolute; 
+  left: 0; 
+  right: 0; 
+  top: 20vh; 
+}
+
+/* Soft romantic colors */
+.one { font-size: 4.5rem; color: #c2185b; }
+.two { font-size: 1.2rem; font-weight: lighter; color: #6a1b9a; }
+.three { font-size: 3rem; color: #ad1457; }
+
+.four .text-box { 
+  width: 600px; 
+  margin: 0 auto; 
+  border: 3px solid #f8bbd0; 
+  border-radius: 5px; 
+  padding: 10px; 
+  position: relative; 
+  background: rgba(255,255,255,0.85);
+}
+
+.text-box p { margin: 0; text-align: left; }
+.text-box span { visibility: hidden; }
+.text-box .fake-btn { position: absolute; right: 5px; bottom: 5px; color: #fff; background-color: #ec407a; padding: 5px 8px; border-radius: 3px; }
+
+.five p { font-size: 2rem; position: absolute; left: 0; right: 0; color: #4a148c; }
+.idea-3 strong { padding: 3px 5px; border-radius: 3px; display: inline-block; background: #f8bbd0; }
+.five .idea-5 { font-size: 4rem; color: #d81b60; }
+.idea-5 span, .idea-6 span, .wish-hbd span { display: inline-block; }
+.idea-6 span { font-size: 15rem; color: #f06292; }
+
+.six { position: relative; }
+.six img { display: inline-block; max-width: 100%; height: auto; }
+.six .hat { position: absolute; width: 80px; top: -35px; left: 41.5%; }
+
+.baloons img { display: inline-block; position: absolute; opacity: 0.9; }
+.baloons img:nth-child(even) { left: -10%; }
+.baloons img:nth-child(odd) { right: -10%; }
+.baloons img:nth-child(3n + 0) { left: 30%; }
+
+.eight svg { width: 25px; position: absolute; top: 0; left: 0; visibility: hidden; z-index: -1; }
+
+.wish-hbd { font-size: 3em; margin: 0; text-transform: uppercase; color: #c2185b; }
+.wish h5 { font-weight: lighter; font-size: 2rem; margin: 10px 0 0; color: #6a1b9a; }
+
+.nine p { font-size: 2rem; font-weight: lighter; color: #880e4f; }
+#replay { z-index: 3; cursor: pointer; color: #ad1457; }
+
+/* Media Queries */
+@media screen and (max-height: 1000px) { .six .hat { left: 40%; } }
+@media screen and (max-height: 800px) { .six .hat { left: 37%; } }
+@media screen and (max-height: 700px) { .six .hat { left: 32%; } }
+@media screen and (max-height: 850px) and (max-width: 450px) { .six .hat { left: 32%; } }
+
+@media screen and (max-width: 500px) {
+  .container { width: 90%; }
+  .four .text-box { width: 90%; }
+  .text-box .fake-btn { right: 5px; bottom: -38px; }
+  .idea-5 span { display: block; }
+  .idea-6 span { font-size: 10rem; }
+  .six .hat { width: 50px; top: -20px; }
+  .wish-hbd { font-size: 2.2em; }
+  .wish h5 { font-size: 1.4rem; }
+  .nine p { font-size: 1.5rem; font-weight: lighter; }
+  .five .idea-5 { font-size: 2rem; }
+
+  /* PASSWORD overlay */
+  #password-overlay { position: fixed; top:0; left:0; width:100vw; height:100vh; background: rgba(0,0,0,0.8); display:flex; justify-content:center; align-items:center; z-index:9999; }
+  .password-box { background:#fff; padding:30px; border-radius:10px; text-align:center; max-width:300px; width:90%; }
+  .password-box input { width:80%; padding:8px; margin:10px 0; border-radius:5px; border:1px solid #c2185b; }
+  .password-box button { padding:8px 12px; background:#ec407a; border:none; color:#fff; border-radius:5px; cursor:pointer; }
+  .password-box button:hover { background:#d81b60; }
+}
